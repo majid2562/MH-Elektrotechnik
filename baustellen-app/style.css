@@ -1,0 +1,33 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;background:#0b1220;color:#e6e6e6}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0f172a;position:sticky;top:0;z-index:10;border-bottom:1px solid #1f2a44}
+h1{font-size:20px;margin:0}
+main{max-width:960px;margin:20px auto;padding:0 12px}
+.card{background:#0f172a;border:1px solid #1f2a44;border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+input,textarea,select{background:#0b1220;color:#e6e6e6;border:1px solid #2a3b63;border-radius:10px;padding:10px;font-size:15px}
+textarea{resize:vertical}
+.muted{color:#a9b1c7}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.thumbs .thumb{position:relative}
+.thumbs img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid #2a3b63}
+.remove-btn{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border:none;color:#fff;padding:4px 6px;border-radius:6px;cursor:pointer}
+.signature-wrap{background:#0b1220;border:1px dashed #2a3b63;border-radius:12px;padding:8px;overflow:auto}
+#sig{width:100%;max-width:100%;background:#0b1220;border-radius:10px;border:1px solid #2a3b63;touch-action:none}
+.sig-actions{margin-top:8px}
+footer{max-width:960px;margin:0 auto 40px;padding:0 12px;color:#8ea2c5}
+button{border:none;border-radius:10px;padding:12px 16px;font-size:15px;cursor:pointer}
+button.primary{background:#0ea5e9;color:#001225;font-weight:700}
+button.secondary{background:#1f2a44;color:#e6e6e6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#installBtn{margin-left:auto}
+/* timer */
+.timer-wrap{display:flex;flex-direction:column;gap:10px}
+.timer-display{font-size:32px;font-weight:700;letter-spacing:1px;background:#0b1220;border:1px solid #2a3b63;border-radius:12px;padding:14px;width:max-content;min-width:180px;text-align:center}
+.timer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sessions table{width:100%;border-collapse:collapse;margin-top:10px}
+.sessions th,.sessions td{border-bottom:1px solid #1f2a44;padding:8px;text-align:left;vertical-align:top}
+.sessions tbody tr:hover{background:#0b1220}
+.row-del{background:#3a1f1f;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer}
+.row-edit{background:#1f3a1f;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;margin-right:6px}
+.note-cell{max-width:240px;white-space:pre-wrap}

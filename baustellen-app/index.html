@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Baustellen-Protokoll</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0f766e">
+</head>
+<body>
+<header>
+  <h1>Baustellen-Protokoll</h1>
+  <button id="installBtn" class="secondary" hidden>App installieren</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Projekt &amp; Kunde</h2>
+    <div class="grid">
+      <label>Projektname
+        <input id="projekt" placeholder="z.B. EFH Musterstraße 12">
+      </label>
+      <label>Adresse
+        <input id="adresse" placeholder="Straße, PLZ Ort">
+      </label>
+      <label>Datum
+        <input id="datum" type="date">
+      </label>
+      <label>Kund:in
+        <input id="kunde" placeholder="Name des Kunden">
+      </label>
+      <label>Kontakt
+        <input id="kontakt" placeholder="Telefon / E-Mail (optional)">
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Arbeiten</h2>
+    <label>Beschreibung / Notizen
+      <textarea id="beschreibung" rows="5" placeholder="Was wurde gemacht? Besonderheiten?"></textarea>
+    </label>
+    <div class="grid">
+      <label>Materialien (optional)
+        <textarea id="material" rows="3" placeholder="- NYM 3x1,5 50m
+- Sicherungsautomat B16 2 Stk."></textarea>
+      </label>
+      <label>Arbeitszeit (optional)
+        <input id="arbeitszeit" placeholder="z.B. 7,5 h (2 Personen)">
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Zeiterfassung</h2>
+    <div class="grid">
+      <label>Mitarbeiterliste (Komma-getrennt)
+        <input id="staffList" placeholder="z.B. Majid, Ali, Sara">
+      </label>
+      <label>Aktueller Mitarbeiter
+        <select id="staffSelect">
+          <option value="">(ohne Auswahl)</option>
+        </select>
+      </label>
+      <label>Abschnitt-Notiz
+        <input id="segmentNote" placeholder="z.B. Keller Verkabelung">
+      </label>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-actions">
+        <button id="startBtn" class="primary">Start</button>
+        <button id="pauseBtn" class="secondary" disabled>Pause</button>
+        <button id="resumeBtn" class="secondary" disabled>Weiter</button>
+        <button id="stopBtn" class="secondary" disabled>Stop</button>
+        <button id="resetTimerBtn" class="secondary">Zurücksetzen</button>
+      </div>
+      <p class="muted">Start → Pause/Weiter → Stop. Mehrere Abschnitte pro Tag möglich.</p>
+    </div>
+
+    <div class="sessions">
+      <h3>Sitzungen</h3>
+      <table id="sessionsTable">
+        <thead>
+          <tr><th>#</th><th>Mitarbeiter</th><th>Start</th><th>Ende</th><th>Dauer</th><th>Notiz</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr><td colspan="4"><strong>Gesamt</strong></td><td id="totalDuration">00:00</td><td colspan="2"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Fotos</h2>
+    <p class="muted">Füge Fotos hinzu (Kamera oder Galerie). Tipp: Rückkamera verwenden.</p>
+    <input id="fotoInput" type="file" accept="image/*" capture="environment" multiple>
+    <div id="fotos" class="thumbs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Unterschrift Kund:in</h2>
+    <p class="muted">Bitte hier unterschreiben. Bei Fehlern „Löschen“ tippen.</p>
+    <div class="signature-wrap">
+      <canvas id="sig" width="700" height="250"></canvas>
+      <div class="sig-actions">
+        <button id="clearSig" class="secondary">Löschen</button>
+      </div>
+    </div>
+    <label>Name in Druckschrift
+      <input id="sigName" placeholder="Voller Name">
+    </label>
+  </section>
+
+  <section class="card actions">
+    <button id="saveBtn">Zwischenspeichern</button>
+    <button id="pdfBtn" class="primary">PDF erzeugen</button>
+    <button id="resetBtn" class="secondary">Formular leeren</button>
+  </section>
+</main>
+
+<footer>
+  <small>Offline-fähig. Daten werden nur lokal auf diesem Gerät gespeichert.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+  }
+</script>
+</body>
+</html>
